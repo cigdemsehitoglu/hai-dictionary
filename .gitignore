@@ -13,3 +13,4 @@ launch/extra
 __pycache__/
 launch/store
 launch/todo.html
+launch/search-log.md
