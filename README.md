@@ -13,7 +13,13 @@ A free Chinese dictionary, reader and flashcard app for Mac and Windows. Works o
 - Save words and sentences as flashcards
 - Look up copied text from any app with a shortcut
 
-Found a wrong word split or a bug? Open an issue with the sentence and what you expected. Hai is an independent project. Sources and licenses for the dictionary data are in [NOTICES.md](NOTICES.md).
+## Looking for Pleco on a computer?
+
+Pleco has no Windows, Mac or web version. Hai is a separate, open source app that covers much of the same ground on a computer: lookup, handwriting, a reader and flashcards, and it can import cards exported from Pleco. See [what works on a computer](https://nohov.github.io/hai-dictionary/pleco-for-pc/), [in a browser](https://nohov.github.io/hai-dictionary/pleco-web-version/) and [how the alternatives compare](https://nohov.github.io/hai-dictionary/pleco-alternatives/). Hai is not made by or connected with Pleco Software.
+
+## Help out
+
+Found a wrong word split or a bug? Open an issue with the sentence and what you expected. Want to change the code? Start with [CONTRIBUTING.md](CONTRIBUTING.md). Sources and licenses for the dictionary data are in [NOTICES.md](NOTICES.md).
 
 ## Build it
 

@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A bug, a missing word, or a character that drawing did not find
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the word or sentence. For drawing, a screenshot helps most.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Windows, Mac or browser? Which version of Hai?
+      placeholder: Windows 11, Hai 0.2.1
