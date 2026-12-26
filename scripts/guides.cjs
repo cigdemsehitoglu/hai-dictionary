@@ -1,6 +1,6 @@
 // Checks the guide pages: layout at phone and desktop width, working lookup, working links. Run: npx electron scripts/guides.cjs [screenshot folder]
 const { app, BrowserWindow } = require('electron'), http = require('http'), fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '../launch/site'), out = process.argv[2], TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.webp': 'image/webp', '.png': 'image/png' };
+const root = path.join(__dirname, '../launch/site'), out = process.argv[2], TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.webp': 'image/webp', '.png': 'image/png' };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let bad = 0; const ok = (n, v, got = '') => { if (!v) bad++; console.log(v ? 'ok   ' : 'FAIL ', n, v ? '' : JSON.stringify(got).slice(0, 300)); };
 app.dock?.hide();
 app.whenReady().then(async () => {
@@ -17,7 +17,7 @@ app.whenReady().then(async () => {
     const links = await js(`[...document.querySelectorAll('a[href]')].map((a) => a.href).filter((h) => h.startsWith('${url}'))`); for (const l of new Set(links)) { const r = await fetch(l); if (!r.ok) ok(`${s} link ${l}`, false, r.status); }
   }
   ok('every page has its own title', titles.size === slugs.length);
-  await wc.loadURL(url + 'draw-chinese-characters/'); ok('the pad is open', await until(`!drawing.hidden && /Draw here/.test(document.querySelector('#status').innerText)`), await js(`document.querySelector('#status').innerText`));
+  await wc.loadURL(url + 'draw-chinese-characters/'); ok('the pad is open', await until(`!drawing.hidden && /^Draw a character/.test(document.querySelector('#status').innerText)`), await js(`document.querySelector('#status').innerText`));
   await wc.loadURL(url + 'pleco-for-pc/'); await js('q.focus()'); await wc.insertText('xihaun'); ok('lookup works on a guide', await until(`document.querySelector('#entry .han')?.innerText === '喜欢'`), await js('entry.innerText'));
   await wc.loadURL(url + 'app/?kind=hok'); ok('Hokkien link opens in Hokkien', await until(`JSON.parse(localStorage.settings ?? '{}').kind === 'hok' && !!document.querySelector('.q input')`));
   await wc.loadURL(url); ok('home links to the guides', await js(`document.querySelectorAll('.guides a').length === ${slugs.length}`));

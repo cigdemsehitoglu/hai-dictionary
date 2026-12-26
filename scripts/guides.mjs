@@ -1,7 +1,7 @@
 // Pages for questions people search for, made from the finished home page. Run after the site is built: npm run site
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 const SITE = 'launch/site', conf = JSON.parse(readFileSync('launch/launch.json')), [user, repo] = conf.repo.split('/'), URL_ = `https://${user}.github.io/${repo}/`;
-const home = readFileSync(`${SITE}/index.html`, 'utf8'), words = JSON.parse(readFileSync('public/data/words.json')), sounds = JSON.parse(readFileSync('public/data/sounds.json')), CHECKED = 'December 25, 2026';
+const home = readFileSync(`${SITE}/index.html`, 'utf8'), words = JSON.parse(readFileSync('public/data/words.json')), sounds = JSON.parse(readFileSync('public/data/sounds.json')), CHECKED = 'December 26, 2026';
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])), a = (href, text) => `<a href="${esc(href)}">${text}</a>`;
 const { pretty } = await import('../src/pinyin.js');
 const table = (head, rows) => `<div class="scroll" tabindex="0"><table><thead><tr>${head.map((x) => `<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td>${x}</td>` : `<th scope="row">${x}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
@@ -14,8 +14,10 @@ const pages = [{
 <p>No. ${a('https://www.pleco.com/products', 'Pleco’s product page')} lists iPhone, iPad and Android only (checked ${CHECKED}). In January 2026 Pleco’s developer wrote on ${a('https://plecoforums.com/goto/post?id=57681', 'the Pleco forum')} that a planned Mac beta had been dropped, and in March that a Mac release would come ${a('https://plecoforums.com/goto/post?id=57881', 'after a redesign of the iPhone app')}. No date was given. In 2020 the developer called a Windows version ${a('https://plecoforums.com/threads/pleco-desktop.303/page-19', '“a large complicated project”')}.</p>
 <p>Be careful with any site that offers a “Pleco for PC” installer. It is not from Pleco.</p>
 <h2>What you can use on a computer</h2>
+<p>Only need a browser? See ${a('pleco-web-version/', 'using Pleco online')}.</p>
 ${table(['Option', 'Runs on', 'Good for', 'Keep in mind'], [
     ['Hai', 'Windows, Mac (M1 or later), any browser', 'Looking words up, reading books and PDFs, flashcards, offline', 'New, made by one person. No recorded voices or paid dictionaries'],
+    [a('https://support.apple.com/en-us/120421', 'iPhone Mirroring'), 'Mac', 'Using Pleco on your own iPhone from your Mac', 'Shows your phone’s screen in a window. Needs macOS 15 and iOS 18 or later, and isn’t available in the EU'],
     [a('https://bluestacks.com/campaign/com.pleco.chinesesystem/en', 'Pleco in an Android emulator'), 'Windows, Mac', 'Keeping Pleco itself', 'You run a whole Android system to open one app made for touch'],
     [a('https://www.mdbg.net/chinese/dictionary', 'MDBG'), 'Any browser, with separate Windows and Mac versions', 'Quick lookups online', 'The website needs a connection'],
     [a('https://github.com/cschiller/zhongwen', 'Zhongwen'), 'Browser extension', 'Pointing at words on web pages', 'Works in the browser only'],
@@ -31,15 +33,54 @@ ${table(['', 'Hai on a computer', 'Pleco on a phone'], [
 <h2>Can I bring my Pleco flashcards?</h2>
 <p>Yes. In Pleco, export your cards as a text file and send it to your computer. In Hai, open Flashcards and import the file. Hai reads the word, pinyin, meaning and deck names. It does not carry over your review history.</p>${NOT}`,
 }, {
-  slug: 'draw-chinese-characters', nav: 'Draw a character', draw: true, title: 'Draw a Chinese character to look it up', h1: 'Draw a Chinese character',
-  summary: 'Saw a character you can’t type? Draw it here with your mouse or finger to get its pinyin and meaning. Free, with no sign-up.',
+  slug: 'pleco-web-version', nav: 'Pleco online', title: 'Pleco web version: can you use Pleco online?', h1: 'Can you use Pleco online?',
+  summary: 'Pleco has no web version. These Chinese dictionaries do work in a browser, including Hai, which you can try on this page without signing up.',
+  body: `<h2>Is there a web version of Pleco?</h2>
+<p>No. ${a('https://www.pleco.com/products', 'Pleco’s product page')} lists apps for iPhone, iPad and Android only (checked ${CHECKED}). Its developer said in 2017 that a web version would be ${a('https://plecoforums.com/goto/post?id=43004', '“a companion to our mobile apps rather than a replacement”')}, and none is listed today.</p>
+<h2>Chinese dictionaries that work in a browser</h2>
+${table(['Site', 'Good for', 'Keep in mind'], [
+    [a('app/', 'Hai'), 'Looking words up, drawing a character, reading your own PDFs and books, flashcards', 'The first visit downloads about 20 MB'],
+    [a('https://www.mdbg.net/chinese/dictionary', 'MDBG'), 'Quick lookups, handwriting, adding pinyin to a text', 'No reader for your own books or PDFs'],
+    [a('https://mandarinspot.com/', 'MandarinSpot'), 'Adding pinyin or zhuyin to a text you paste', 'A smaller tool, made mainly for that'],
+    [a('https://github.com/cschiller/zhongwen', 'Zhongwen'), 'Pointing at words on any web page', 'A browser extension, so you have to install it'],
+  ])}
+<h2>What works in Hai’s browser version</h2>
+<p>Almost everything in the app: search by characters, pinyin or English, drawing, Cantonese and other kinds of Chinese, the reader and flashcards. There is no account. It also opens on a Chromebook, on Linux and on a phone, though it is designed for a computer screen.</p>
+<p>What it does not do:</p>
+<ul><li>It needs a connection to open. The ${a('./', 'Windows and Mac app')} works offline.</li><li>Your flashcards stay in that one browser. They do not sync, and clearing the browser’s data deletes them. Export them now and then.</li><li>It can’t look up text you copy in other programs. The app can.</li></ul>
+<h2>Can I use my Pleco flashcards online?</h2>
+<p>Yes. In Pleco, export your cards as a text file. In Hai’s browser version, open Flashcards and import that file. Your review history does not come along.</p>
+<h2>Can I open Pleco itself on a computer?</h2>
+<p>Not in a browser. ${a('pleco-for-pc/', 'Pleco for PC and Mac')} covers phone mirroring and Android emulators.</p>${NOT}`,
+}, {
+  slug: 'pleco-alternatives', nav: 'Pleco alternatives', title: 'Pleco alternatives for Windows, Mac and web, compared', h1: 'Pleco alternatives for a computer',
+  summary: 'Free and paid Chinese dictionaries for Windows, Mac, Linux and the browser, what each is good at, and when to stay with Pleco.',
+  body: `<p>We make Hai, so read our view of it with that in mind. The others are linked so you can compare for yourself. Checked ${CHECKED}.</p>
+<h2>Which one should I use?</h2>
+${table(['If you want', 'Try', 'Why'], [
+    ['One app for words, reading and flashcards', a('./', 'Hai'), 'Free and open source. Works offline on Windows and Mac, and in a browser'],
+    ['A dictionary for Linux', a('https://github.com/sotch-pr35mac/syng', 'Syng'), 'Free and open source. Runs on Windows, Mac and Linux'],
+    ['A quick lookup with nothing to install', a('https://www.mdbg.net/chinese/dictionary', 'MDBG'), 'A well-known free website with handwriting and text annotation'],
+    ['Meanings while you browse', a('https://github.com/cschiller/zhongwen', 'Zhongwen'), 'A free, open source extension that explains the word under your pointer'],
+    ['To study where characters come from', a('https://wenlin.com', 'Wenlin'), 'Software for Windows and Mac with detailed character notes. Has a free and a paid version'],
+    ['Professional dictionaries or recorded voices', a('https://www.pleco.com/', 'Pleco'), 'Sells dictionaries such as Oxford that free apps can’t include. iPhone, iPad and Android only'],
+  ])}
+<h2>When Pleco is still the better choice</h2>
+<p>On a phone. Hai has no phone app, no paid dictionaries and no recorded voices. Many people keep Pleco on their phone and use something else at their desk. Hai can ${a('pleco-for-pc/', 'import your Pleco flashcards')}.</p>
+<h2>What is free in Hai?</h2>
+<p>Everything: about 339,000 entries from published dictionaries, drawing, the ${a('read-chinese-pdf-epub/', 'PDF and book reader')} and flashcards. There are no ads and no account. The ${a('https://github.com/nohov/hai-dictionary', 'code is on GitHub')}.</p>
+<h2>What Hai does not do well yet</h2>
+<p>It is new and made by one person. Your computer shows a warning the first time you open it, because it is not registered with Apple or Microsoft. About 77,000 of its entries, mostly literary words, are explained only in Chinese. There is no sync between computers.</p>${NOT}`,
+}, {
+  slug: 'draw-chinese-characters', nav: 'Draw a character', draw: true, title: 'Draw Chinese characters to find their pinyin and meaning', h1: 'Draw a Chinese character',
+  summary: 'Saw a character you can’t type? Draw it here online with your mouse or finger to get its pinyin and English meaning. Free, with no sign-up.',
   body: `<h2>How to draw a character so it is found</h2>
-<p>Draw it large, and lift the pen between strokes. Stroke order does not matter. Matches appear while you draw, so you can often stop early. Click a match to see its pinyin and meaning.</p>
-<p>If the right character does not show up, count the strokes again: a corner such as the one at the top right of 口 is one stroke, not two.</p>
-<h2>Is what I draw sent anywhere?</h2><p>No. The matching runs in your browser, on this page.</p>
+<p>Draw it large, the way you would write it by hand. Quick, joined-up strokes are fine, and stroke order hardly matters, because Hai looks at the whole shape. Matches appear while you draw. Click one to see its pinyin and meaning.</p>
+<p>If the right character does not show up, finish the character or draw it again a little more clearly. Very messy or half-finished characters can still be missed.</p>
+<h2>Is what I draw sent anywhere?</h2><p>No. Your drawing is read in your browser, on this page.</p>
 <h2>Other ways to find a character you can’t type</h2>
 <p>By its parts: in the ${a('app/', 'full version')}, open Draw, then Parts, and type what you see. “Water every” finds 海. If you can copy the text, paste it into the search box above and Hai splits it into words.</p>
-<h2>Which characters can it find?</h2><p>About 9,500, simplified and traditional. The shapes come from the open project ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')}.</p>`,
+<h2>Which characters can it find?</h2><p>About 9,500, simplified and traditional. Your drawing is read by ${a('https://github.com/PaddlePaddle/PaddleOCR', 'PaddleOCR')}, with stroke shapes from ${a('https://github.com/skishore/makemeahanzi', 'Make Me a Hanzi')} for unfinished and rare characters. Both are open projects.</p>`,
 }, {
   slug: 'read-chinese-pdf-epub', nav: 'Read Chinese PDFs and books', title: 'Read a Chinese PDF or EPUB with a built-in dictionary', h1: 'Read Chinese PDFs and books',
   summary: 'Open a Chinese PDF, EPUB, Word or text file and click any word for its pinyin and meaning. Free on Windows, Mac and in your browser.',
@@ -71,7 +112,7 @@ ${table(['Characters', name, 'Mandarin', 'Meaning'], rows.map(([w, r]) => [a(`ht
 <h2>Where the words come from</h2><p>Readings: ${source}. Meanings in this table: CC-CEDICT. All are CC BY-SA. Every entry in Hai links to its source.</p>` });
 }
 
-const CSS = `<style>.guide-page{max-width:820px;padding-top:clamp(40px,6vw,72px)}.guide-page h2{margin:48px 0 12px;font-size:24px}.guide-page p{margin:0 0 14px;font-size:17px}.guide-page picture{margin:8px 0 0}.scroll{overflow-x:auto;margin:8px 0 20px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{color:var(--dim);font-size:14px}tbody th{font-weight:500}td{color:#c3ccd8}td:not(:empty),th{overflow-wrap:break-word}.home{margin:0!important;display:flex;align-items:center;gap:10px;font:inherit!important;font-weight:600!important}.guide-page+.plain{margin-top:72px}.hero.one{display:block;padding-bottom:56px}</style>`;
+const CSS = `<style>.guide-page{max-width:820px;padding-top:clamp(40px,6vw,72px)}.guide-page h2{margin:48px 0 12px;font-size:24px}.guide-page p,.guide-page li{margin:0 0 14px;font-size:17px}.guide-page li{color:var(--dim);margin-bottom:8px}.guide-page ul{margin:0 0 14px;padding-left:22px}.guide-page picture{margin:8px 0 0}.scroll{overflow-x:auto;margin:8px 0 20px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{color:var(--dim);font-size:14px}tbody th{font-weight:500}td{color:#c3ccd8}td:not(:empty),th{overflow-wrap:break-word}.home{margin:0!important;display:flex;align-items:center;gap:10px;font:inherit!important;font-weight:600!important}.guide-page+.plain{margin-top:72px}.hero.one{display:block;padding-bottom:56px}</style>`;
 const links = (from) => `<nav class="guides" aria-label="Guides">${pages.filter((p) => p.slug !== from).map((p) => a(`${p.slug}/`, p.nav)).join('')}</nav>`;
 const GUIDES = '<style>.guides{display:flex;flex-wrap:wrap;height:auto;gap:4px 22px;padding:0 0 20px;font-weight:500}.guides a{margin:0;font-size:14px;color:var(--dim)}</style>';
 const put = (html, from, to) => { if (!html.includes(from)) throw new Error(`The home page changed, and this is missing: ${from.slice(0, 60)}`); return html.replace(from, () => to); };
