@@ -14,15 +14,22 @@ const pages = [{
 <p>No. ${a('https://www.pleco.com/products', 'Pleco’s product page')} lists iPhone, iPad and Android only (checked ${CHECKED}). In January 2026 Pleco’s developer wrote on ${a('https://plecoforums.com/goto/post?id=57681', 'the Pleco forum')} that a planned Mac beta had been dropped, and in March that a Mac release would come ${a('https://plecoforums.com/goto/post?id=57881', 'after a redesign of the iPhone app')}. No date was given. In 2020 the developer called a Windows version ${a('https://plecoforums.com/threads/pleco-desktop.303/page-19', '“a large complicated project”')}.</p>
 <p>Be careful with any site that offers a “Pleco for PC” installer. It is not from Pleco.</p>
 <h2>What you can use on a computer</h2>
-<p>Only need a browser? See ${a('pleco-web-version/', 'using Pleco online')}.</p>
+<p>There are three ways to keep using Pleco itself, or you can use a dictionary made for computers. Only need a browser? See ${a('pleco-web-version/', 'using Pleco online')}.</p>
 ${table(['Option', 'Runs on', 'Good for', 'Keep in mind'], [
     ['Hai', 'Windows, Mac (M1 or later), any browser', 'Looking words up, reading books and PDFs, flashcards, offline', 'New, made by one person. No recorded voices or paid dictionaries'],
     [a('https://support.apple.com/en-us/120421', 'iPhone Mirroring'), 'Mac', 'Using Pleco on your own iPhone from your Mac', 'Shows your phone’s screen in a window. Needs macOS 15 and iOS 18 or later, and isn’t available in the EU'],
     [a('https://bluestacks.com/campaign/com.pleco.chinesesystem/en', 'Pleco in an Android emulator'), 'Windows, Mac', 'Keeping Pleco itself', 'You run a whole Android system to open one app made for touch'],
-    [a('https://www.mdbg.net/chinese/dictionary', 'MDBG'), 'Any browser, with separate Windows and Mac versions', 'Quick lookups online', 'The website needs a connection'],
-    [a('https://github.com/cschiller/zhongwen', 'Zhongwen'), 'Browser extension', 'Pointing at words on web pages', 'Works in the browser only'],
-    [a('https://wenlin.com', 'Wenlin'), 'Windows, Mac', 'Serious study of characters', 'Has a free version and a paid one'],
+    [a('https://support.google.com/chromebook/answer/7021273', 'Pleco for Android'), 'Some Chromebooks', 'Keeping Pleco itself', 'Only on Chromebooks that have the Google Play Store. Work and school ones may block it'],
   ])}
+<p>MDBG, Wenlin and Zhongwen also work on a computer. ${a('pleco-alternatives/', 'Pleco alternatives')} compares them.</p>
+<h2>How to use Pleco on a Mac with your iPhone</h2>
+<p>This shows the Pleco you already have, with your own dictionaries and cards. You need a Mac with Apple silicon or a T2 chip and macOS 15 or later, and an iPhone with iOS 18 or later. Both must use the same Apple Account, with Wi-Fi and Bluetooth on.</p>
+<ol><li>Lock your iPhone and keep it near the Mac.</li><li>Open iPhone Mirroring from the Mac’s Applications folder.</li><li>Enter your passcode on the iPhone if it asks.</li><li>When your iPhone’s screen appears on the Mac, open Pleco.</li></ol>
+<p>You can type with the Mac’s keyboard, and sound plays through the Mac. The camera and microphone don’t work this way, so you can’t point the camera at text. Source: ${a('https://support.apple.com/en-us/120421', 'Apple’s guide')}.</p>
+<h2>How to run Pleco on Windows with an emulator</h2>
+<p>An emulator is a program that acts like an Android phone. BlueStacks is one that has ${a('https://bluestacks.com/campaign/com.pleco.chinesesystem/en', 'a page for Pleco')}. It is made by another company, not by Pleco.</p>
+<ol><li>Install BlueStacks on your PC and open it.</li><li>Sign in with a Google account to reach the Play Store.</li><li>Search for Pleco Chinese Dictionary and install it.</li><li>Open Pleco from the BlueStacks home screen.</li></ol>
+<p>We have not tested Pleco in BlueStacks.</p>
 <h2>How Hai compares with Pleco</h2>
 ${table(['', 'Hai on a computer', 'Pleco on a phone'], [
     ['Search by characters, pinyin or English', 'Yes', 'Yes'], ['Draw a character', 'Yes, with a mouse', 'Yes, with a finger. An enhanced version is paid'], ['Cantonese', 'Yes', 'Yes'], ['Hokkien, Teochew, Hakka, Shanghainese', 'Yes, with fewer words', 'Not listed'],
@@ -31,7 +38,9 @@ ${table(['', 'Hai on a computer', 'Pleco on a phone'], [
 <p>Pleco’s side comes from ${a('https://www.pleco.com/products', 'its website')} and its store listing, checked ${CHECKED}.</p>
 <p>If you mostly study on a phone, Pleco is the better choice. Many people will want both.</p>
 <h2>Can I bring my Pleco flashcards?</h2>
-<p>Yes. In Pleco, export your cards as a text file and send it to your computer. In Hai, open Flashcards and import the file. Hai reads the word, pinyin, meaning and deck names. It does not carry over your review history.</p>${NOT}`,
+<p>Yes, into Hai.</p>
+<ol><li>In Pleco, open the sidebar menu and tap Import/Export, then Export Cards.</li><li>Choose Text File and UTF-8, then tap Begin Export. ${a('https://iphone.pleco.com/manual/30200/flash.html', 'Pleco’s manual')} shows the screen.</li><li>Send the file to your computer.</li><li>In Hai, open Flashcards and import it.</li></ol>
+<p>Hai reads the word, pinyin, meaning and deck names. It does not carry over your review history.</p>${NOT}`,
 }, {
   slug: 'pleco-web-version', nav: 'Pleco online', title: 'Pleco web version: can you use Pleco online?', h1: 'Can you use Pleco online?',
   summary: 'Pleco has no web version. These Chinese dictionaries do work in a browser, including Hai, which you can try on this page without signing up.',
@@ -112,7 +121,7 @@ ${table(['Characters', name, 'Mandarin', 'Meaning'], rows.map(([w, r]) => [a(`ht
 <h2>Where the words come from</h2><p>Readings: ${source}. Meanings in this table: CC-CEDICT. All are CC BY-SA. Every entry in Hai links to its source.</p>` });
 }
 
-const CSS = `<style>.guide-page{max-width:820px;padding-top:clamp(40px,6vw,72px)}.guide-page h2{margin:48px 0 12px;font-size:24px}.guide-page p,.guide-page li{margin:0 0 14px;font-size:17px}.guide-page li{color:var(--dim);margin-bottom:8px}.guide-page ul{margin:0 0 14px;padding-left:22px}.guide-page picture{margin:8px 0 0}.scroll{overflow-x:auto;margin:8px 0 20px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{color:var(--dim);font-size:14px}tbody th{font-weight:500}td{color:#c3ccd8}td:not(:empty),th{overflow-wrap:break-word}.home{margin:0!important;display:flex;align-items:center;gap:10px;font:inherit!important;font-weight:600!important}.guide-page+.plain{margin-top:72px}.hero.one{display:block;padding-bottom:56px}</style>`;
+const CSS = `<style>.guide-page{max-width:820px;padding-top:clamp(40px,6vw,72px)}.guide-page h2{margin:48px 0 12px;font-size:24px}.guide-page p,.guide-page li{margin:0 0 14px;font-size:17px}.guide-page li{color:var(--dim);margin-bottom:8px}.guide-page ul,.guide-page ol{margin:0 0 14px;padding-left:22px}.guide-page picture{margin:8px 0 0}.scroll{overflow-x:auto;margin:8px 0 20px}table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{color:var(--dim);font-size:14px}tbody th{font-weight:500}td{color:#c3ccd8}td:not(:empty),th{overflow-wrap:break-word}.home{margin:0!important;display:flex;align-items:center;gap:10px;font:inherit!important;font-weight:600!important}.guide-page+.plain{margin-top:72px}.hero.one{display:block;padding-bottom:56px}</style>`;
 const links = (from) => `<nav class="guides" aria-label="Guides">${pages.filter((p) => p.slug !== from).map((p) => a(`${p.slug}/`, p.nav)).join('')}</nav>`;
 const GUIDES = '<style>.guides{display:flex;flex-wrap:wrap;height:auto;gap:4px 22px;padding:0 0 20px;font-weight:500}.guides a{margin:0;font-size:14px;color:var(--dim)}</style>';
 const put = (html, from, to) => { if (!html.includes(from)) throw new Error(`The home page changed, and this is missing: ${from.slice(0, 60)}`); return html.replace(from, () => to); };
@@ -129,8 +138,11 @@ for (const p of pages) {
   h = put(h, '<footer class="wrap">', `<footer class="wrap">${links(p.slug)}`);
   mkdirSync(`${SITE}/${p.slug}`, { recursive: true }); writeFileSync(`${SITE}/${p.slug}/index.html`, h);
 }
+// Links inside the home page's own text, because search engines give the footer list little weight
+const front = [['<h2>Questions</h2>', `<h2>Questions</h2><details open><summary>Is this Pleco for PC or Mac?</summary><p>No. Hai is a separate app. ${a('pleco-for-pc/', 'Pleco for PC and Mac')} explains the ways to use Pleco itself on a computer, and ${a('pleco-alternatives/', 'Pleco alternatives')} compares other dictionaries.</p></details>`],
+  ["marks only the words you don't know yet.", (x) => `${x} ${a('read-chinese-pdf-epub/', 'Which files it opens')}`]].reduce((h, [from, to]) => put(h, from, typeof to === 'string' ? to : to(from)), home);
 const app = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: conf.name, description: conf.summary, url: URL_, applicationCategory: 'EducationalApplication', operatingSystem: 'Windows 10 or later, macOS', softwareVersion: conf.version, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' } };
-writeFileSync(`${SITE}/index.html`, put(put(home, '</head>', `${GUIDES}<script type="application/ld+json">${JSON.stringify(app)}</script></head>`), '<footer class="wrap">', `<footer class="wrap">${links('')}`));
+writeFileSync(`${SITE}/index.html`, put(put(front, '</head>', `${GUIDES}<script type="application/ld+json">${JSON.stringify(app)}</script></head>`), '<footer class="wrap">', `<footer class="wrap">${links('')}`));
 const day = new Date().toISOString().slice(0, 10);
 writeFileSync(`${SITE}/sitemap.xml`, `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', ...pages.map((p) => `${p.slug}/`)].map((p) => `<url><loc>${URL_}${p}</loc><lastmod>${day}</lastmod></url>`).join('')}</urlset>\n`);
 const PROOF = 'b00cfb981232c1c7d799a75dc40758c4'; writeFileSync(`${SITE}/${PROOF}.txt`, PROOF); // public on purpose: shows Bing that this site sent the list of pages (indexnow.org)
