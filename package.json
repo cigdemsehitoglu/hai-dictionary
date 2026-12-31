@@ -5,19 +5,28 @@
   "private": true,
   "license": "GPL-3.0-only",
   "type": "module",
-  "description": "Chinese dictionary, reader and flashcards for Mac and Windows",
+  "description": "Free, offline Chinese dictionary, reader, handwriting lookup and flashcards for Mac, Windows, Linux and the browser",
   "author": "Hai",
   "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
+    "postinstall": "node scripts/prepare-assets.mjs",
+    "prepare-assets": "node scripts/prepare-assets.mjs",
     "data": "python3 scripts/build-data.py",
     "ocr": "swiftc -O electron/ocr.swift -o electron/ocr",
     "test": "node --test scripts/*.test.mjs",
-    "start": "vite build && electron .",
-    "mac": "vite build && electron-builder --mac dmg dir --arm64",
-    "win": "vite build && electron-builder --win nsis --x64",
+    "format": "prettier --write src electron extension scripts",
+    "format:check": "prettier --check src electron extension scripts",
+    "start": "npm run prepare-assets && vite build && electron .",
+    "mac": "npm run prepare-assets && vite build && electron-builder --mac dmg dir --arm64",
+    "mac:intel": "npm run prepare-assets && vite build && electron-builder --mac dmg --x64 -c.dmg.artifactName=Hai-${version}-mac-intel.${ext}",
+    "win": "npm run prepare-assets && vite build && electron-builder --win nsis --x64",
+    "linux": "npm run prepare-assets && vite build && electron-builder --linux AppImage deb --x64",
     "extension": "node scripts/build-extension.mjs",
     "website": "node scripts/build-site.mjs",
-    "site": "vite build && npm run website && node ~/.claude/skills/ship/ship.mjs site && node scripts/guides.mjs"
+    "site": "npm run prepare-assets && vite build && npm run website && node scripts/build-pages.mjs && node scripts/guides.mjs"
   },
   "build": {
     "appId": "local.hai.dictionary",
@@ -33,6 +42,22 @@
     },
     "nsis": {
       "artifactName": "Hai-${version}-setup.${ext}"
+    },
+    "win": {
+      "extraResources": [
+        {
+          "from": "electron/ocr-win.ps1",
+          "to": "ocr-win.ps1"
+        }
+      ]
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Education",
+      "artifactName": "Hai-${version}-linux-${arch}.${ext}"
     },
     "dmg": {
       "artifactName": "Hai-${version}-mac.${ext}",
@@ -85,6 +110,7 @@
     "mammoth": "^1.13.1",
     "onnxruntime-web": "^1.31.1",
     "pdfjs-dist": "^6.5.438",
+    "prettier": "^3.10.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tdesign-icons-react": "^0.6.12",

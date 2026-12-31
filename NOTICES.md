@@ -23,3 +23,7 @@ Hai is an independent app. It is not made by, or connected with, Pleco Software.
 | Software | Mammoth | BSD 2-Clause |
 
 The word, character and stroke files in `public/data` are converted by `scripts/build-data.py`, `scripts/sources.py` and `scripts/english.py`, which merge entries for the same word and leave the definitions as published.
+
+### Note for Linux distributions and DFSG-free packaging
+
+Taiwan's Ministry of Education dictionary (`data-src/moe-revised.zip`) is published under `CC BY-ND 3.0 TW` (NoDerivatives). Its generated shards are excluded from git and are optional at build time: set `HAI_FREE_ONLY=1` before `npm run prepare-assets` / `npm run data` to produce a build containing only DFSG-compatible datasets.

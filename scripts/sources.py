@@ -91,11 +91,12 @@ def add(words, ex, simp, used, dump, out, han):
             if 3 <= len(zh) <= 28 and han.search(zh): ex.append([zh, en, e['t']] + ([1] if kind == 'can' else []))
 
     shards, heads = collections.defaultdict(lambda: collections.defaultdict(list)), collections.defaultdict(list)
-    for r in moe_rows():
-        t, text = r['字詞名'], r.get('釋義', '')
-        if not text or not han.search(t): continue
-        shards[ord(t[0]) % 512][t].append([r.get('漢語拼音', '').strip(), text, r.get('相似詞', '').strip(), r.get('相反詞', '').strip()])
-        heads[t].append((pinyin(r.get('注音一式', '')), r.get('漢語拼音', '').strip()))
+    if os.environ.get('HAI_FREE_ONLY') != '1' and os.path.exists('data-src/moe-revised.zip'):
+        for r in moe_rows():
+            t, text = r['字詞名'], r.get('釋義', '')
+            if not text or not han.search(t): continue
+            shards[ord(t[0]) % 512][t].append([r.get('漢語拼音', '').strip(), text, r.get('相似詞', '').strip(), r.get('相反詞', '').strip()])
+            heads[t].append((pinyin(r.get('注音一式', '')), r.get('漢語拼音', '').strip()))
     for t, ps in heads.items():
         rows = by[t]
         if not rows:

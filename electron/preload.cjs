@@ -1,10 +1,36 @@
 const { contextBridge, ipcRenderer, webFrame } = require('electron');
-const on = (channel) => (fn) => { const h = (_, v) => fn(v); ipcRenderer.on(channel, h); return () => ipcRenderer.removeListener(channel, h); };
+
+const on = (channel) => (fn) => {
+  const handler = (_, value) => fn(value);
+  ipcRenderer.on(channel, handler);
+  return () => ipcRenderer.removeListener(channel, handler);
+};
+
 contextBridge.exposeInMainWorld('desk', {
   platform: process.platform,
-  onCmd: on('cmd'), onQuick: on('quick'), onWord: on('word'), onLink: on('link'), links: () => ipcRenderer.invoke('links'),
-  hideQuick: () => ipcRenderer.send('hide-quick'), pinQuick: (v) => ipcRenderer.send('pin-quick', v),
-  openMain: (w) => ipcRenderer.send('open-main', w), newWindow: (w) => ipcRenderer.send('new-window', w),
-  capture: () => ipcRenderer.send('capture'), zoom: (f) => { webFrame.setZoomFactor(f); ipcRenderer.send('zoom', f); }, theme: (t) => ipcRenderer.send('theme', t),
+  version: () => ipcRenderer.invoke('version'),
+  onCmd: on('cmd'),
+  onQuick: on('quick'),
+  onWord: on('word'),
+  onLink: on('link'),
+  onSyncExternal: on('sync-external'),
+  links: () => ipcRenderer.invoke('links'),
+  hideQuick: () => ipcRenderer.send('hide-quick'),
+  pinQuick: (value) => ipcRenderer.send('pin-quick', value),
+  openMain: (word) => ipcRenderer.send('open-main', word),
+  newWindow: (word) => ipcRenderer.send('new-window', word),
+  capture: () => ipcRenderer.send('capture'),
+  zoom: (factor) => {
+    webFrame.setZoomFactor(factor);
+    ipcRenderer.send('zoom', factor);
+  },
+  theme: (theme) => ipcRenderer.send('theme', theme),
   shortcuts: (next) => ipcRenderer.invoke('shortcuts', next),
+  anki: (action, params) => ipcRenderer.invoke('anki', action, params),
+  checkUpdate: () => ipcRenderer.invoke('check-update'),
+  syncGet: () => ipcRenderer.invoke('sync-get'),
+  syncChoose: () => ipcRenderer.invoke('sync-choose'),
+  syncClear: () => ipcRenderer.invoke('sync-clear'),
+  syncRead: () => ipcRenderer.invoke('sync-read'),
+  syncWrite: (data) => ipcRenderer.invoke('sync-write', data),
 });

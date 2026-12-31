@@ -14,3 +14,11 @@ __pycache__/
 launch/store
 launch/todo.html
 launch/search-log.md
+public/cmaps
+public/icon-128.png
+public/data/strokes
+public/data/moe
+public/data/meaning.bin
+public/data/meaning.txt
+public/data/ARPHICPL.TXT
+public/data/LICENSES.txt

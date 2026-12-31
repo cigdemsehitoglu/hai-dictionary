@@ -1,0 +1,28 @@
+# Winget package manifest template for microsoft/winget-pkgs
+# Submit via: wingetcreate new https://github.com/nohov/hai-dictionary/releases/download/v0.2.1/Hai-0.2.1-setup.exe
+PackageIdentifier: nohov.Hai
+PackageVersion: 0.2.1
+PackageLocale: en-US
+Publisher: nohov
+PublisherUrl: https://github.com/nohov/hai-dictionary
+PackageName: Hai
+PackageUrl: https://nohov.github.io/hai-dictionary/
+License: GPL-3.0-only
+LicenseUrl: https://github.com/nohov/hai-dictionary/blob/main/LICENSE
+ShortDescription: Free, offline Chinese dictionary, reader, handwriting lookup and flashcards.
+Tags:
+  - chinese
+  - dictionary
+  - mandarin
+  - cantonese
+  - pinyin
+  - flashcards
+  - reader
+  - pleco
+Installers:
+  - Architecture: x64
+    InstallerType: nullsoft
+    InstallerUrl: https://github.com/nohov/hai-dictionary/releases/download/v0.2.1/Hai-0.2.1-setup.exe
+    InstallerSha256: REPLACE_WITH_EXE_SHA256
+ManifestType: singleton
+ManifestVersion: 1.6.0

@@ -5,7 +5,7 @@
   "repo": "nohov/hai-dictionary",
   "headline": "The Chinese dictionary for your computer",
   "summary": "Look up Mandarin, Cantonese, Hokkien and more, read Chinese with the hard ones marked, and turn words into flashcards. Works offline on Mac and Windows.",
-  "note": "Free, with no account. Needs an M1 Mac or newer, or 64-bit Windows.",
+  "note": "Free, with no account. Works on Mac, Windows, Linux, and offline in your browser.",
   "accent": "#1f4fd1",
   "accentDark": "#96bbf8",
   "icon": "build/icon-128.png",
@@ -65,7 +65,7 @@
     },
     {
       "title": "Remember what you looked up",
-      "text": "Save a word or its whole sentence as a flashcard. Hai waits longer each time you remember it.",
+      "text": "Save a word or its whole sentence as a flashcard with FSRS scheduling, or send decks straight to Anki.",
       "shot": "study",
       "alt": "A flashcard for 安静 with four answer buttons",
       "focus": "60%"
@@ -75,7 +75,7 @@
   "faq": [
     [
       "Can I use it on my phone?",
-      "You can try the browser version on a phone. The full app is for computers. Words saved in the browser stay in that browser and do not move to the app by themselves."
+      "Yes. Open the browser version and add it to your home screen — it caches offline after the first visit. On desktop, you can also point Hai at an iCloud Drive, Dropbox or Syncthing folder to sync cards between computers."
     ],
     [
       "Which kinds of Chinese does it cover?",
@@ -95,7 +95,7 @@
     ],
     [
       "Can I bring my flashcards?",
-      "Yes. Hai imports text files with a word, pinyin and meaning on each line, separated by tabs, and exports the same format."
+      "Yes. Hai imports Pleco and tab-separated text files, exports Anki-ready .txt files, and sends decks directly to Anki via AnkiConnect."
     ]
   ],
   "credits": "Dictionaries: CC-CEDICT (CC BY-SA 4.0), CC-Canto by Pleco Software (CC BY-SA 3.0), Wiktionary (CC BY-SA 4.0), 中華民國教育部《重編國語辭典修訂本》(CC BY-ND 3.0 TW). Examples: Tatoeba (CC BY 2.0 FR). Characters and strokes: Make Me a Hanzi. HSK levels: complete-hsk-vocabulary. Hai is an independent project."

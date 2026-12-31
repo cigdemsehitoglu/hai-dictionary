@@ -1,0 +1,8 @@
+dist
+release
+public/data
+public/cmaps
+launch/site
+launch/extra
+node_modules
+package-lock.json

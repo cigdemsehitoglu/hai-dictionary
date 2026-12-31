@@ -1,11 +1,28 @@
 {
   "manifest_version": 3,
   "name": "Hai: Chinese lookup",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Point at Chinese on any page to see its meaning. Works offline, and sends saved words to the Hai app.",
+  "homepage_url": "https://nohov.github.io/hai-dictionary/",
   "permissions": ["storage"],
-  "background": { "service_worker": "background.js" },
-  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "all_frames": true, "match_about_blank": true }],
-  "action": { "default_popup": "popup.html", "default_icon": "icon.png" },
-  "icons": { "128": "icon.png" }
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icon.png"
+    }
+  },
+  "icons": {
+    "128": "icon.png"
+  }
 }

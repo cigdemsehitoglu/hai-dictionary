@@ -1,0 +1,17 @@
+{
+  "name": "Hai Chinese Dictionary",
+  "short_name": "Hai",
+  "description": "Free, offline Chinese dictionary, reader, handwriting lookup and flashcards.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0d12",
+  "theme_color": "#1f4fd1",
+  "icons": [
+    {
+      "src": "icon-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
