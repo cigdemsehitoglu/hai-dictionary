@@ -30,6 +30,7 @@ import Cards from './Cards.jsx';
 import Find from './Find.jsx';
 import Reader from './Reader.jsx';
 import { D, KINDS, key, merge, search } from './dict.js';
+import { isShortcutHelpKey, SHORTCUT_GROUPS } from './shortcuts.js';
 import {
   addCards,
   addDeck,
@@ -590,6 +591,92 @@ function NavItem({ icon, label, n, k, on, onGo, onWord }) {
 }
 const VIEWS = ['dict', 'reader', 'cards', 'history'],
   start = params.get('view');
+function listenForShortcutHelp(setOpen) {
+  const onKeyDown = (e) => {
+    if (!isShortcutHelpKey(e)) return;
+    const target = e.target;
+    const input = target?.closest?.('input');
+    const typing =
+      target?.isContentEditable ||
+      target?.closest?.('textarea, select, [contenteditable="true"]') ||
+      (input && !input.closest('.q'));
+    if (typing) return;
+    e.preventDefault();
+    setOpen(true);
+  };
+  window.addEventListener('keydown', onKeyDown);
+  return () => window.removeEventListener('keydown', onKeyDown);
+}
+function ShortcutHelp({ onClose }) {
+  const [globalKeys, setGlobalKeys] = useState(null);
+  useEffect(() => {
+    if (!window.desk?.shortcuts) {
+      setGlobalKeys(false);
+      return;
+    }
+    let live = true;
+    window.desk
+      .shortcuts()
+      .then(({ keys }) => {
+        if (live) setGlobalKeys(keys ?? {});
+      })
+      .catch(() => {
+        if (live) setGlobalKeys(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  const globalKey = (name) => {
+    if (globalKeys === false) return 'Desktop app only';
+    if (!globalKeys) return 'Loading…';
+    return globalKeys[name] ? pretty(globalKeys[name]) : 'Off';
+  };
+  return (
+    <Dialog visible header="Keyboard shortcuts" width={620} footer={null} onClose={onClose}>
+      <div className="shortcuts">
+        <p className="shortcut-note">
+          Press <kbd>?</kbd> or <kbd>{mac ? '⌘/' : 'Ctrl+/'}</kbd> in the main window to open this
+          guide. Menu shortcuts apply in the desktop app; Reader arrow-key navigation also works in
+          the browser.
+        </p>
+        {SHORTCUT_GROUPS.map(({ title, items }) => (
+          <section className="shortcut-group" key={title}>
+            <h3>{title}</h3>
+            <div className="shortcut-list">
+              {items.map(({ label, mac: macKeys, other }) => (
+                <div className="shortcut-row" key={label}>
+                  <span>{label}</span>
+                  <div className="shortcut-keys">
+                    <kbd>{mac ? macKeys : other}</kbd>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
+        <section className="shortcut-group">
+          <h3>Quick Lookup</h3>
+          <div className="shortcut-row">
+            <span>Open from any app</span>
+            <div className="shortcut-keys">
+              <kbd>{globalKey('quick')}</kbd>
+            </div>
+          </div>
+          {(mac || win) && (
+            <div className="shortcut-row">
+              <span>Read text on screen</span>
+              <div className="shortcut-keys">
+                <kbd>{globalKey('capture')}</kbd>
+              </div>
+            </div>
+          )}
+          <p className="shortcut-note">Change these global shortcuts in Settings.</p>
+        </section>
+      </div>
+    </Dialog>
+  );
+}
 export function Main() {
   useTheme();
   const S = useQuery(),
@@ -601,6 +688,7 @@ export function Main() {
     [cat, setCat] = useState(null),
     [finding, setFinding] = useState(false),
     [settingsOpen, setSettings] = useState(false),
+    [shortcutsOpen, setShortcutsOpen] = useState(false),
     [studying, setStudying] = useState(false),
     [naming, setNaming] = useState(false);
   const [nav, setNav] = useState(() => {
@@ -708,6 +796,7 @@ export function Main() {
   };
   useEffect(() => {
     focusSearch();
+    const offShortcutHelp = listenForShortcutHelp(setShortcutsOpen);
     const off = [
       window.desk?.onCmd((c) => cmd.current(c)),
       window.desk?.onWord((id) => {
@@ -725,7 +814,10 @@ export function Main() {
       .catch(() => {});
     links();
     if (start && !VIEWS.includes(start)) cmd.current(start);
-    return () => off.forEach((f) => f?.());
+    return () => {
+      offShortcutHelp();
+      off.forEach((f) => f?.());
+    };
   }, []);
   const keyDown = (e) => {
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
@@ -1005,6 +1097,7 @@ export function Main() {
         />
       )}
       {settingsOpen && <Settings onClose={() => setSettings(false)} />}
+      {shortcutsOpen && <ShortcutHelp onClose={() => setShortcutsOpen(false)} />}
     </div>
   );
 }
@@ -1015,6 +1108,7 @@ export function Quick() {
   const S = useQuery(params.get('q') ?? ''),
     [cur, setCur] = useState(S.result.hits[0]),
     [pin, setPin] = useState(false),
+    [shortcutsOpen, setShortcutsOpen] = useState(false),
     hits = S.result.hits,
     scroller = useRef(null),
     state = useRef({});
@@ -1030,6 +1124,7 @@ export function Quick() {
   }, [S.result]);
   useEffect(() => {
     focus();
+    const offShortcutHelp = listenForShortcutHelp(setShortcutsOpen);
     const off = [
       window.desk?.onQuick((t) => {
         S.change(t, false);
@@ -1040,7 +1135,10 @@ export function Quick() {
         if (w) ({ save, play: () => speakWord(w), copy: copyEntry, known: toggleKnown })[c]?.(w);
       }),
     ];
-    return () => off.forEach((f) => f?.());
+    return () => {
+      offShortcutHelp();
+      off.forEach((f) => f?.());
+    };
   }, []);
   const keys = (e) => {
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
@@ -1100,6 +1198,7 @@ export function Quick() {
           <kbd>Esc</kbd> Close
         </span>
       </footer>
+      {shortcutsOpen && <ShortcutHelp onClose={() => setShortcutsOpen(false)} />}
     </div>
   );
 }

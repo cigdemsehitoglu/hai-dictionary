@@ -1133,3 +1133,43 @@ ruby {
 .row .py.other small {
   display: inline;
 }
+
+
+.shortcuts {
+  display: grid;
+  gap: 18px;
+}
+.shortcut-group h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.shortcut-list {
+  display: grid;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.shortcut-row:last-child {
+  border-bottom: 0;
+}
+.shortcut-keys kbd,
+.shortcut-note kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--td-bg-color-container);
+  font-size: 12px;
+  opacity: 1;
+}
+.shortcut-note {
+  margin: 0;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.6;
+}
