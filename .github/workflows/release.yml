@@ -15,9 +15,9 @@ jobs:
           - os: macos-15
             platform: mac-arm64
             cmd: npm run ocr && npm run mac
-          - os: macos-15-intel
+          - os: macos-15
             platform: mac-intel
-            cmd: npm run ocr && npm run mac:intel
+            cmd: npm run ocr:intel && npm run mac:intel
           - os: windows-latest
             platform: win-x64
             cmd: npm run win
