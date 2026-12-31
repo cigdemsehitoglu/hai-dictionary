@@ -21,10 +21,10 @@
     "format": "prettier --write src electron extension scripts",
     "format:check": "prettier --check src electron extension scripts",
     "start": "npm run prepare-assets && vite build && electron .",
-    "mac": "npm run prepare-assets && vite build && electron-builder --mac dmg dir --arm64",
-    "mac:intel": "npm run prepare-assets && vite build && electron-builder --mac dmg --x64 '-c.dmg.artifactName=Hai-${version}-mac-intel.${ext}'",
-    "win": "npm run prepare-assets && vite build && electron-builder --win nsis --x64",
-    "linux": "npm run prepare-assets && vite build && electron-builder --linux AppImage deb --x64",
+    "mac": "npm run prepare-assets && vite build && electron-builder --mac dmg dir --arm64 --publish never",
+    "mac:intel": "npm run prepare-assets && vite build && electron-builder --mac dmg --x64 --publish never '-c.dmg.artifactName=Hai-${version}-mac-intel.${ext}'",
+    "win": "npm run prepare-assets && vite build && electron-builder --win nsis --x64 --publish never",
+    "linux": "npm run prepare-assets && vite build && electron-builder --linux AppImage deb --x64 --publish never",
     "extension": "node scripts/build-extension.mjs",
     "website": "node scripts/build-site.mjs",
     "site": "npm run prepare-assets && vite build && npm run website && node scripts/build-pages.mjs && node scripts/guides.mjs"
@@ -58,6 +58,7 @@
         "deb"
       ],
       "category": "Education",
+      "maintainer": "nohov <64040710+nohov@users.noreply.github.com>",
       "artifactName": "Hai-${version}-linux-${arch}.${ext}"
     },
     "dmg": {
